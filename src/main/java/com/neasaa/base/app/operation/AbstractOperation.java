@@ -28,7 +28,10 @@ public abstract class AbstractOperation<
     implements Operation<Request, Response> {
 
   private static final ObjectMapper OBJECT_MAPPER =
-      new ObjectMapper().configure(SerializationFeature.FAIL_ON_EMPTY_BEANS, false);
+    new ObjectMapper()
+        .configure(SerializationFeature.FAIL_ON_EMPTY_BEANS, false)
+        .registerModule(new com.fasterxml.jackson.datatype.jsr310.JavaTimeModule());
+
 
   @Autowired
   @Qualifier(BeanNames.AUTHORIZATION_SERVICE_BEAN)
